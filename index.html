@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hello Rijoan 💜</title>
+
+<style>
+    body {
+        background: linear-gradient(135deg, #6a0dad, #ffffff);
+        font-family: 'Segoe UI', sans-serif;
+        text-align: center;
+        color: #4b0082;
+        animation: bgMove 6s infinite alternate;
+    }
+
+    @keyframes bgMove {
+        from { background-position: left; }
+        to { background-position: right; }
+    }
+
+    h1 {
+        margin-top: 30px;
+        animation: shake 1.5s infinite;
+    }
+
+    @keyframes shake {
+        0% { transform: rotate(0deg); }
+        25% { transform: rotate(1deg); }
+        50% { transform: rotate(-1deg); }
+        75% { transform: rotate(1deg); }
+        100% { transform: rotate(0deg); }
+    }
+
+    .quiz-box {
+        background: white;
+        width: 70%;
+        margin: 30px auto;
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: 0 0 15px purple;
+        animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+        100% { transform: translateY(0); }
+    }
+
+    .question {
+        font-size: 20px;
+        margin-bottom: 15px;
+    }
+
+    .option {
+        display: block;
+        margin: 10px;
+        padding: 10px;
+        border-radius: 10px;
+        border: 2px solid purple;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .option:hover {
+        background: purple;
+        color: white;
+        transform: scale(1.05);
+    }
+
+    #result {
+        font-size: 24px;
+        margin-top: 20px;
+        color: purple;
+        font-weight: bold;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>Hello Rijoan 💜</h1>
+
+<div class="quiz-box">
+    <div class="question" id="question"></div>
+    <div id="options"></div>
+    <div id="result"></div>
+</div>
+
+<script>
+    const quiz = [
+        {
+            q: "What is my favorite color?",
+            options: ["Blue", "Maroon", "Black", "Pink"],
+            ans: "Maroon"
+        },
+        {
+            q: "What food do I love the most?",
+            options: ["Pizza", "Burger", "Fuchka", "Pasta"],
+            ans: "Fuchka"
+        },
+        {
+            q: "Which animal is my favorite?",
+            options: ["Dog", "Rabbit", "Cat", "Bird"],
+            ans: "Cat"
+        },
+        {
+            q: "What do I love doing the most?",
+            options: ["Singing", "Dancing", "Drawing", "Gaming"],
+            ans: "Drawing"
+        }
+    ];
+
+    let index = 0;
+    let score = 0;
+
+    function loadQuiz() {
+        if (index < quiz.length) {
+            document.getElementById("question").innerText = quiz[index].q;
+            const optionsDiv = document.getElementById("options");
+            optionsDiv.innerHTML = "";
+
+            quiz[index].options.forEach(opt => {
+                const btn = document.createElement("div");
+                btn.className = "option";
+                btn.innerText = opt;
+                btn.onclick = () => checkAnswer(opt);
+                optionsDiv.appendChild(btn);
+            });
+        } else {
+            document.getElementById("question").innerText = "Quiz Finished 💜";
+            document.getElementById("options").innerHTML = "";
+
+            if (score === quiz.length) {
+                document.getElementById("result").innerText =
+                    "Love you jaan 💜🥰";
+            } else {
+                document.getElementById("result").innerText =
+                    "Sorry miru 😔💔";
+            }
+        }
+    }
+
+    function checkAnswer(selected) {
+        if (selected === quiz[index].ans) {
+            score++;
+        }
+        index++;
+        loadQuiz();
+    }
+
+    loadQuiz();
+</script>
+
+</body>
+</html>
